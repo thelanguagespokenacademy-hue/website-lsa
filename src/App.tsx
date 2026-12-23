@@ -4,7 +4,8 @@ import { RegionProvider } from './lib/regionContext';
 import { Link, RouterProvider, usePathname } from './lib/router';
 import { BookingForm, BookingModal } from './components/BookingForm';
 import { AnalyticsTracker } from './components/AnalyticsTracker';
-import { AnalyticsDashboard } from './components/AnalyticsDashboard';
+import { ChildrenAlphabetStudio } from './components/ChildrenAlphabetStudio';
+import { TakeClassPortal } from './components/TakeClassPortal';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { EMAIL_DISPLAY, EMAIL_URL, WHATSAPP_DISPLAY } from './data/siteData';
 import {
@@ -171,11 +172,18 @@ function TeachersPage() {
   );
 }
 
-function AnalyticsPage() {
+function ChildrenPage() {
   return (
     <main>
-      <PageTitle title="User Interest Insights" eyebrow="Click & Screen Analytics" />
-      <AnalyticsDashboard />
+      <ChildrenAlphabetStudio />
+    </main>
+  );
+}
+
+function TakeClassPage() {
+  return (
+    <main>
+      <TakeClassPortal />
     </main>
   );
 }
@@ -224,8 +232,10 @@ function renderRoute(pathname: string) {
       return <StoriesPage />;
     case '/teachers':
       return <TeachersPage />;
-    case '/analytics':
-      return <AnalyticsPage />;
+    case '/children':
+      return <ChildrenPage />;
+    case '/take-class':
+      return <TakeClassPage />;
     default:
       return <NotFoundPage />;
   }

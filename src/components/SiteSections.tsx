@@ -67,7 +67,7 @@ export function PageTitle({ title, eyebrow }: { title: string; eyebrow: string }
 
 export function EnrollButton({
   course,
-  label = 'Enroll',
+  label = 'Register on WhatsApp',
 }: {
   course?: string;
   label?: string;
@@ -84,9 +84,48 @@ export function EnrollButton({
       data-track-course={course}
       data-track-interest={interest}
     >
+      <MessageCircle size={16} />
       {label}
       <ArrowRight />
     </Button>
+  );
+}
+
+export function SectionWhatsAppCta({
+  course = 'Free Trial Consultation / General Inquiry',
+  label = 'WhatsApp Inquiry & Registration',
+  note = 'Live Google Meet · 7–8 students per batch · Mon–Fri (1 hour) · 1-day free trial class',
+}: {
+  course?: string;
+  label?: string;
+  note?: string;
+}) {
+  const { openBookingModal } = useBookingModal();
+  const interest = inferInterestCategory({ course, text: label });
+
+  return (
+    <div className="mt-10 pt-6 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="space-y-1">
+        <p className="text-xs sm:text-sm font-medium text-foreground">{note}</p>
+        <p className="text-xs text-muted-foreground tabular-nums">
+          WhatsApp: {WHATSAPP_DISPLAY} · Free consultation before enrollment
+        </p>
+      </div>
+      <Button
+        type="button"
+        size="lg"
+        onClick={() => openBookingModal(course)}
+        data-track-name={`section_whatsapp_${interest}`}
+        data-track-label={`${label} — ${course}`}
+        data-track-course={course}
+        data-track-interest={interest}
+        className="w-full sm:w-auto shrink-0"
+      >
+        <MessageCircle />
+        {label}
+        <ArrowRight />
+      </Button>
+    </div>
   );
 }
 
@@ -176,15 +215,15 @@ export function HeroSlider() {
       <div className="shell hero-shell">
         <div className="hero-top-bar">
           <span className="live-label">
-            <span>Live Online</span>
+            <span>Live Google Meet</span>
             <span aria-hidden="true" className="text-primary">
               ·
             </span>
-            <span>Mon–Fri</span>
+            <span className="tabular-nums">7–8 Students / Batch</span>
             <span aria-hidden="true" className="text-primary">
               ·
             </span>
-            <span className="tabular-nums">6 Learners / Batch</span>
+            <span>Mon–Fri (1 Hr)</span>
             <span aria-hidden="true" className="text-primary">
               ·
             </span>
@@ -202,7 +241,9 @@ export function HeroSlider() {
               exit={{ opacity: 0, y: -12 }}
               transition={{ duration: 0.45, ease: EASE_OUT_EXPO }}
             >
-              <span className="eyebrow">Language Spoken House</span>
+              <span className="eyebrow !text-xs sm:!text-sm !tracking-[0.08em]">
+                Language Spoken House · Live Google Meet Academy
+              </span>
               <h1>{slide.title}</h1>
               <p className="hero-description">{slide.text}</p>
               <div className="hero-actions">
@@ -213,7 +254,9 @@ export function HeroSlider() {
                     data-track-interest="trial_booking"
                     data-track-meta={`slide_${index + 1}`}
                   >
-                    Book your free demo <ArrowRight />
+                    <MessageCircle />
+                    WhatsApp Free Demo
+                    <ArrowRight />
                   </Link>
                 </Button>
                 <Button size="lg" variant="hero" asChild>
@@ -223,7 +266,7 @@ export function HeroSlider() {
                     data-track-interest="general_info"
                     data-track-meta={`slide_${index + 1}`}
                   >
-                    View programs
+                    View courses
                   </Link>
                 </Button>
               </div>
@@ -236,7 +279,7 @@ export function HeroSlider() {
                   className="hover:text-primary transition-colors whitespace-nowrap"
                 >
                   <span className="text-primary mr-1.5">01.</span>
-                  Kids (4–14) · {region.monthlyPrice}/mo
+                  Kids (4–14 Years) · {region.monthlyPrice}/mo
                 </Link>
                 <Link
                   to="/english"
@@ -245,7 +288,7 @@ export function HeroSlider() {
                   className="hover:text-primary transition-colors whitespace-nowrap"
                 >
                   <span className="text-primary mr-1.5">02.</span>
-                  Women’s Fluency · {region.monthlyPrice}/mo
+                  Women (Basic &amp; Advanced) · {region.monthlyPrice}/mo
                 </Link>
                 <Link
                   to="/teachers"
@@ -254,7 +297,7 @@ export function HeroSlider() {
                   className="hover:text-primary transition-colors whitespace-nowrap"
                 >
                   <span className="text-primary mr-1.5">03.</span>
-                  Teacher Track · {region.monthlyPrice}/mo
+                  Teachers · {region.monthlyPrice}/mo
                 </Link>
               </div>
             </motion.div>
@@ -315,13 +358,13 @@ export function HeroSlider() {
 
 export function BenefitsBar() {
   const items = [
-    { Icon: Globe, text: '100% Online Learning' },
-    { Icon: Video, text: 'Live Classes' },
-    { Icon: Users, text: 'Only 6 Students per Batch' },
-    { Icon: Award, text: 'Certificate Provided' },
-    { Icon: BookOpen, text: 'Urdu & English' },
-    { Icon: Heart, text: 'Beginner Friendly' },
+    { Icon: Video, text: 'Live Google Meet Classes' },
+    { Icon: Users, text: '7–8 Students per Batch' },
     { Icon: Clock, text: '1 Hour Sessions, Mon–Fri' },
+    { Icon: BookOpen, text: 'Urdu & English Guidance' },
+    { Icon: Award, text: 'Certificate Provided' },
+    { Icon: Heart, text: 'Beginner Friendly' },
+    { Icon: Globe, text: '100% Online Learning' },
   ];
 
   return (
@@ -535,6 +578,11 @@ export function WhoAreYouSection() {
             </motion.div>
           ))}
         </div>
+
+        <SectionWhatsAppCta
+          label="Inquire on WhatsApp"
+          note="Not sure which batch fits best? Get a free consultation for Kids, Women, or Teachers."
+        />
       </div>
     </FadeInUp>
   );
@@ -747,8 +795,8 @@ export function WhySection() {
                       Real students, real progress from home
                     </h4>
                     <p className="text-sm text-muted-foreground leading-relaxed max-w-xl">
-                      Every learner starts by speaking from day one in small batches of 6–8
-                      students with warm teacher guidance and supportive daily practice.
+                      Every learner starts by speaking from day one in small batches of 7–8 students
+                      on Live Google Meet with warm teacher guidance and daily practice.
                     </p>
                     <ul className="space-y-2 text-xs sm:text-sm text-foreground/90">
                       <li className="flex items-center gap-2.5">
@@ -767,7 +815,7 @@ export function WhySection() {
                     <div className="pt-2 flex flex-wrap items-center gap-3">
                       <EnrollButton
                         course="Kids English Speaking Course (Ages 4–14)"
-                        label="Book Free Demo"
+                        label="Book Free Demo on WhatsApp"
                       />
                       <Button
                         type="button"
@@ -798,6 +846,11 @@ export function WhySection() {
             )}
           </AnimatePresence>
         </div>
+
+        <SectionWhatsAppCta
+          label="Register on WhatsApp"
+          note="Experience our speaking-first method with a 1-day free trial class on Google Meet."
+        />
       </div>
     </FadeInUp>
   );
@@ -810,34 +863,83 @@ export function EnglishProgramsSection({ onlyKids = false }: { onlyKids?: boolea
 
   const courses = [
     {
-      name: 'Kids English Speaking Course',
+      name: 'Kids English Speaking Course (Ages 4–14)',
+      shortTitle: 'Kids English Speaking Course',
       image: ASSETS.kidsEnglish,
-      age: 'Ages 4–14',
+      age: 'Kids · 4–14 Years',
+      specs: [
+        { label: 'Format', value: 'Live Google Meet' },
+        { label: 'Batch Size', value: '7–8 Students' },
+        { label: 'Schedule', value: 'Mon–Fri · 1 Hour' },
+        { label: 'Age Groups', value: '4–6, 7–9 & 10–14' },
+      ],
       description:
         'Fun speaking, stronger vocabulary, real-life conversations, and interactive activities that help children enjoy using English.',
       bullets: [
         'Games & storytelling-based learning',
-        'Only 6 students per batch',
-        'Monday–Friday · 1 hour sessions',
-        'One-day free trial class',
+        '20 live classes / month in Urdu & English',
+        'One-day free trial class before enrolling',
+        'Course certificate provided',
       ],
       posters: [ASSETS.kidsWelcomePoster, ASSETS.kidsPoster1, ASSETS.kidsPoster2],
+      exploreTo: '/kids-program',
+      exploreLabel: 'Explore kids age groups',
+      trackKey: 'kids',
+      interest: 'kids_program' as const,
     },
     {
       name: 'Female English Speaking Course',
+      shortTitle: 'Women’s Spoken English Course',
       image: ASSETS.womenEnglish,
-      age: 'For ladies & working women',
+      age: 'Women · Basic & Advanced',
+      specs: [
+        { label: 'Format', value: 'Live Google Meet' },
+        { label: 'Batch Size', value: '7–8 Students' },
+        { label: 'Levels', value: 'Basic & Advanced' },
+        { label: 'Schedule', value: 'Mon–Fri · 1 Hour' },
+      ],
       description:
         'A women-focused program for daily communication, work, vocabulary, fluency, and the confidence to express yourself.',
       bullets: [
-        'Build daily speaking confidence',
-        'Only 6 students per batch',
-        'Monday–Friday · 1 hour sessions',
-        'Basic & Advanced sessions',
+        'Separate Basic & Advanced level sessions',
+        '20 live classes / month in Urdu & English',
+        'Practical conversation for home & work',
+        'Basic & Advanced session certificates',
       ],
       posters: [ASSETS.womenPoster1, ASSETS.womenPoster2],
+      exploreTo: '/english',
+      exploreLabel: 'View women’s program',
+      trackKey: 'women',
+      interest: 'womens_program' as const,
+    },
+    {
+      name: 'Teacher Communication Track',
+      shortTitle: 'Teacher Communication Course',
+      image: ASSETS.teachers,
+      age: 'Teachers & Educators',
+      specs: [
+        { label: 'Format', value: 'Live Google Meet' },
+        { label: 'Batch Size', value: '7–8 Students' },
+        { label: 'Focus', value: 'Classroom English' },
+        { label: 'Schedule', value: 'Mon–Fri · 1 Hour' },
+      ],
+      description:
+        'Stronger spoken English and classroom teaching communication with patient, personal real-time teacher feedback.',
+      bullets: [
+        'Classroom teaching English & instructions',
+        'Pronunciation clarity & fluency drills',
+        '20 live classes / month in small batches',
+        'One-day free trial & certificate provided',
+      ],
+      posters: [ASSETS.teachers],
+      exploreTo: '/teachers',
+      exploreLabel: 'Meet our teachers track',
+      trackKey: 'teachers',
+      interest: 'teacher_track' as const,
     },
   ];
+
+  const visibleCourses = courses.filter((_, idx) => !onlyKids || idx === 0);
 
   const activePreview =
     posterIdx !== null && posterList[posterIdx] ? posterList[posterIdx] : null;
@@ -847,94 +949,108 @@ export function EnglishProgramsSection({ onlyKids = false }: { onlyKids?: boolea
       <div className="shell">
         <FadeInUp className="section-top" y={16}>
           <div>
-            <span className="eyebrow">English Speaking Branch</span>
-            <h2 className="section-heading">Speak English, Speak Confidently!</h2>
+            <span className="eyebrow">Our Courses · Live Google Meet</span>
+            <h2 className="section-heading">
+              {onlyKids
+                ? 'Kids English Speaking Course (Ages 4–14)'
+                : 'Courses for Kids, Women & Teachers'}
+            </h2>
             <p className="section-intro">
-              Our spoken English programs for growing voices and everyday confidence.
+              Every course runs live on Google Meet in small batches of 7–8 students, Monday to
+              Friday (1 hour daily), with Urdu and English guidance.
             </p>
           </div>
-          <p className="text-xs font-semibold text-primary whitespace-nowrap shrink-0">
-            1-Day Free Trial Class · Live Small Batches
+          <p className="text-xs font-semibold text-primary whitespace-nowrap shrink-0 tabular-nums">
+            7–8 Students / Batch · 1-Day Free Trial
           </p>
         </FadeInUp>
 
         <CountryPriceBar className="mb-7 rounded-2xl border border-primary/20 bg-[#110f0f]/90 px-4 py-3.5 sm:px-5" />
 
-        <div className="course-grid">
-          {courses
-            .filter((_, idx) => !onlyKids || idx === 0)
-            .map((course, idx) => (
-              <motion.article
-                key={course.name}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={VIEWPORT_ONCE}
-                transition={{ duration: 0.5, delay: idx * 0.1, ease: EASE_OUT_EXPO }}
-                whileHover={{ y: -5 }}
-                className="course-card"
-                data-track-view={`program_card_${course.name.startsWith('Kids') ? 'kids' : 'women'}`}
-                data-track-label={`Program Loaded: ${course.name} (${course.age})`}
-                data-track-section="english"
-                data-track-interest={course.name.startsWith('Kids') ? 'kids_program' : 'womens_program'}
-                data-track-course={course.name}
-              >
-                <div className="media-frame">
-                  <img
-                    className="course-photo"
-                    src={course.image}
-                    alt={course.name}
-                    loading="lazy"
-                    referrerPolicy="no-referrer"
-                  />
+        <div className={`course-grid ${onlyKids ? 'course-grid--single' : ''}`}>
+          {visibleCourses.map((course, idx) => (
+            <motion.article
+              key={course.name}
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={VIEWPORT_ONCE}
+              transition={{ duration: 0.5, delay: idx * 0.1, ease: EASE_OUT_EXPO }}
+              whileHover={{ y: -5 }}
+              className="course-card"
+              data-track-view={`program_card_${course.trackKey}`}
+              data-track-label={`Program Loaded: ${course.shortTitle} (${course.age})`}
+              data-track-section="english"
+              data-track-interest={course.interest}
+              data-track-course={course.name}
+            >
+              <div className="media-frame">
+                <img
+                  className="course-photo"
+                  src={course.image}
+                  alt={course.shortTitle}
+                  loading="lazy"
+                  referrerPolicy="no-referrer"
+                />
+              </div>
+              <div className="course-body">
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <span className="eyebrow !mb-0">{course.age}</span>
+                  <span className="text-xs font-semibold text-muted-foreground tabular-nums">
+                    {countryName} Fee
+                  </span>
                 </div>
-                <div className="course-body">
-                  <div className="flex flex-wrap items-baseline justify-between gap-2">
-                    <span className="eyebrow !mb-0">{course.age}</span>
-                    <span className="text-xs font-semibold text-muted-foreground tabular-nums">
-                      {countryName} Fee
-                    </span>
-                  </div>
-                  <h3>{course.name}</h3>
-                  <div className="mb-3 flex flex-wrap items-baseline gap-x-2.5 gap-y-1 rounded-xl border border-primary/20 bg-primary/[0.06] px-3.5 py-2.5">
-                    <span className="text-xl sm:text-2xl font-bold text-primary tabular-nums">
-                      {region.monthlyPrice}
-                    </span>
-                    <span className="text-xs font-medium text-zinc-300 tabular-nums">
-                      / month · 20 Live Classes ({countryName})
-                    </span>
-                  </div>
-                  <p>{course.description}</p>
+                <h3>{course.shortTitle}</h3>
+                <div className="mb-1 flex flex-wrap items-baseline gap-x-2.5 gap-y-1 rounded-xl border border-primary/20 bg-primary/[0.06] px-3.5 py-2.5">
+                  <span className="text-xl sm:text-2xl font-bold text-primary tabular-nums">
+                    {region.monthlyPrice}
+                  </span>
+                  <span className="text-xs font-medium text-zinc-300 tabular-nums">
+                    / month · 20 Live Classes ({countryName})
+                  </span>
+                </div>
 
-                  <ul className="course-bullets">
-                    {course.bullets.map((bullet) => (
-                      <li key={bullet}>
-                        <Check />
-                        {bullet}
-                      </li>
-                    ))}
-                  </ul>
+                <dl className="course-specs-grid">
+                  {course.specs.map((spec) => (
+                    <div key={spec.label}>
+                      <dt className="course-spec-label">{spec.label}</dt>
+                      <dd className="course-spec-value">{spec.value}</dd>
+                    </div>
+                  ))}
+                </dl>
 
-                  <div className="course-bottom">
-                    <EnrollButton course={course.name} />
-                    <span className="text-xs text-muted-foreground tabular-nums">
-                      {region.monthlyPrice}/mo · Mon–Fri
-                    </span>
-                  </div>
+                <p>{course.description}</p>
 
+                <ul className="course-bullets">
+                  {course.bullets.map((bullet) => (
+                    <li key={bullet}>
+                      <Check />
+                      {bullet}
+                    </li>
+                  ))}
+                </ul>
+
+                <div className="course-bottom">
+                  <EnrollButton course={course.name} label="WhatsApp Register" />
+                  <span className="text-xs font-semibold text-muted-foreground whitespace-nowrap tabular-nums">
+                    {region.monthlyPrice}/mo
+                  </span>
+                </div>
+
+                {course.posters.length > 0 && (
                   <div className="poster-options">
                     {course.posters.map((posterUrl, pIdx) => (
                       <Button
                         key={posterUrl}
                         variant="ghost"
                         className="poster-button"
-                        aria-label={`View ${course.name} poster ${pIdx + 1}`}
-                        data-track-name={`course_poster_${pIdx + 1}`}
+                        aria-label={`View ${course.shortTitle} image ${pIdx + 1}`}
+                        data-track-name={`course_poster_${course.trackKey}_${pIdx + 1}`}
                         data-track-course={course.name}
                         onClick={() => {
                           setPosterList(
                             course.posters.map((url, k) => ({
                               url,
-                              name: `${course.name} — Poster ${k + 1}`,
+                              name: `${course.shortTitle} — Preview ${k + 1}`,
                               course: course.name,
                             }))
                           );
@@ -943,29 +1059,40 @@ export function EnglishProgramsSection({ onlyKids = false }: { onlyKids?: boolea
                       >
                         <img
                           src={posterUrl}
-                          alt={`${course.name} poster ${pIdx + 1}`}
+                          alt={`${course.shortTitle} preview ${pIdx + 1}`}
                           loading="lazy"
                           referrerPolicy="no-referrer"
                         />
                       </Button>
                     ))}
-                    <span className="poster-hint">Tap to view posters</span>
+                    <span className="poster-hint">Tap to enlarge</span>
                   </div>
+                )}
 
-                  {course.name.startsWith('Kids') && !onlyKids && (
-                    <Link
-                      to="/kids-program"
-                      className="text-link"
-                      data-track-name="explore_kids_program"
-                      data-track-interest="kids_program"
-                    >
-                      Explore kids program <ArrowRight size={16} />
-                    </Link>
-                  )}
-                </div>
-              </motion.article>
-            ))}
+                {(!onlyKids || course.trackKey !== 'kids') && (
+                  <Link
+                    to={course.exploreTo}
+                    className="text-link"
+                    data-track-name={`explore_${course.trackKey}_program`}
+                    data-track-interest={course.interest}
+                  >
+                    {course.exploreLabel} <ArrowRight size={16} />
+                  </Link>
+                )}
+              </div>
+            </motion.article>
+          ))}
         </div>
+
+        <SectionWhatsAppCta
+          course={
+            onlyKids
+              ? 'Kids English Speaking Course (Ages 4–14)'
+              : 'Free Trial Consultation / General Inquiry'
+          }
+          label="Inquire & Book Free Trial on WhatsApp"
+          note="All courses run live on Google Meet (Mon–Fri · 1 hour) with 7–8 students per batch."
+        />
       </div>
 
       <ImageDialog
@@ -1086,13 +1213,16 @@ export function SpokenSkillsSection() {
                 <span className="eyebrow">{course.duration}</span>
                 <h3>{course.name}</h3>
                 <p>{course.text}</p>
+                <p className="mt-2 text-xs text-zinc-300 tabular-nums">
+                  Live Google Meet · 7–8 Students · Mon–Fri (1 Hr)
+                </p>
                 <div className="mt-3 mb-4 text-sm font-bold text-primary tabular-nums">
                   {region.monthlyPrice}{' '}
                   <span className="text-xs font-medium text-muted-foreground">
                     / month · {countryName}
                   </span>
                 </div>
-                <EnrollButton course={course.name} />
+                <EnrollButton course={course.name} label="WhatsApp Register" />
               </div>
             </motion.article>
           ))}
@@ -1134,8 +1264,8 @@ export function SpokenSkillsSection() {
               with Real Confidence.
             </h2>
             <p className="section-intro">
-              Fun learning and live 1-hour Google Meet video sessions Monday to Friday, with only
-              6–8 students per session for personal speaking practice.
+              Fun learning and live 1-hour Google Meet video sessions Monday to Friday, with 7–8
+              students per batch for personal speaking practice.
             </p>
 
             <div className="mt-5 p-1 rounded-xl bg-black/60 border border-white/10 inline-flex flex-wrap gap-1">
@@ -1168,7 +1298,7 @@ export function SpokenSkillsSection() {
             </p>
 
             <div className="mt-6">
-              <EnrollButton course={activeTier.course} label="Register Now" />
+              <EnrollButton course={activeTier.course} label="Register on WhatsApp" />
             </div>
           </div>
 
@@ -1179,6 +1309,11 @@ export function SpokenSkillsSection() {
             referrerPolicy="no-referrer"
           />
         </FadeInUp>
+
+        <SectionWhatsAppCta
+          label="Ask About Next Batch on WhatsApp"
+          note="Choose Kids (4–14), Women (Basic & Advanced), or Teachers — all live on Google Meet."
+        />
       </div>
     </FadeInUp>
   );
@@ -1430,6 +1565,11 @@ export function ClassworkExercisesSection({
             })}
           </div>
         </div>
+
+        <SectionWhatsAppCta
+          label="Try 1 Free Class on WhatsApp"
+          note="Join a live Google Meet classwork session in a batch of 7–8 students."
+        />
       </div>
     </FadeInUp>
   );
@@ -1442,7 +1582,7 @@ export function JourneySection() {
     ['Message on WhatsApp', `Send us your details on WhatsApp (${WHATSAPP_DISPLAY}).`],
     ['Free Consultation', 'We guide you to the right course & level.'],
     ['Free Trial Class', 'Join one class free before enrolling.'],
-    ['Live Online Classes', 'Small batches, 1 hour, Monday–Friday.'],
+    ['Live Google Meet Classes', '7–8 students per batch, 1 hour, Monday–Friday.'],
     ['Daily Speaking Practice', 'Role-plays, dialogues, and live feedback.'],
     ['Get Your Certificate', 'Basic & Advanced session certificates.'],
   ];
@@ -1494,6 +1634,11 @@ export function JourneySection() {
             );
           })}
         </div>
+
+        <SectionWhatsAppCta
+          label="Start Step 1 on WhatsApp"
+          note="Message us your details to book your 1-day free trial class on Google Meet."
+        />
       </div>
     </FadeInUp>
   );
@@ -1637,6 +1782,11 @@ export function CertificatesSection() {
             ))}
           </AnimatePresence>
         </motion.div>
+
+        <SectionWhatsAppCta
+          label="Register on WhatsApp"
+          note="Earn your Basic, Advanced, or Course Completion certificate with live weekday classes."
+        />
       </div>
 
       <ImageDialog
@@ -1738,6 +1888,11 @@ export function StoriesSection({ tone = 'default' }: { tone?: 'default' | 'muted
             </motion.button>
           ))}
         </div>
+
+        <SectionWhatsAppCta
+          label="Book Free Trial on WhatsApp"
+          note="Join Kids (4–14), Women (Basic & Advanced), or Teachers live on Google Meet."
+        />
       </div>
 
       <ImageDialog
@@ -1797,6 +1952,13 @@ export function GlobalClassroomSection() {
           />
         </FadeInUp>
       </div>
+
+      <div className="shell">
+        <SectionWhatsAppCta
+          label="Join Your Batch on WhatsApp"
+          note={`Live Google Meet batches (7–8 students) · Tuition for ${countryName}: ${region.monthlyPrice}/month`}
+        />
+      </div>
     </FadeInUp>
   );
 }
@@ -1830,16 +1992,16 @@ export function TeachersSection() {
             Warm encouragement.
           </h2>
           <p className="section-intro">
-            Our trainers create safe, active sessions where every learner gets time to speak and
-            useful feedback to move forward.
+            Our trainers lead live Google Meet classes in small batches of 7–8 students so every
+            learner gets real speaking time and supportive feedback.
           </p>
           <div className="tags">
-            <span className="tag">Kids speaking</span>
-            <span className="tag">Women’s fluency</span>
+            <span className="tag">Kids (4–14 years)</span>
+            <span className="tag">Women (Basic &amp; Advanced)</span>
             <span className="tag">Teacher communication</span>
           </div>
           <div className="mt-7">
-            <EnrollButton label="Meet a teacher" />
+            <EnrollButton course="Teacher Communication Track" label="Inquire on WhatsApp" />
           </div>
         </FadeInUp>
       </div>
@@ -2028,7 +2190,10 @@ export function KidsAgePathsSection() {
             <p className="text-sm text-muted-foreground mt-1 max-w-2xl">{active.focus}</p>
           </div>
           <div className="shrink-0">
-            <EnrollButton course={`Kids Spoken English — ${active.name}`} label="Book Free Demo" />
+            <EnrollButton
+              course={`Kids Spoken English — ${active.name}`}
+              label="Register on WhatsApp"
+            />
           </div>
         </motion.div>
       </div>

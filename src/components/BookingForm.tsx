@@ -233,6 +233,7 @@ export function BookingForm({
         href={whatsappHref}
         target="_blank"
         rel="noreferrer"
+        data-no-track="true"
         className="hidden"
         aria-hidden="true"
         tabIndex={-1}

@@ -13,6 +13,8 @@ const HEADER_NAV_ITEMS = [
   { to: '/about', label: 'Our difference' },
   { to: '/stories', label: 'Stories' },
   { to: '/teachers', label: 'Teachers' },
+  { to: '/children', label: 'Children' },
+  { to: '/take-class', label: 'Take Class' },
 ];
 
 export function SiteHeader() {
@@ -83,6 +85,9 @@ export function SiteHeader() {
 
 export function FloatingWhatsAppButton() {
   const { openBookingModal } = useBookingModal();
+  const pathname = usePathname();
+
+  if (pathname === '/take-class') return null;
 
   return (
     <motion.button
@@ -131,6 +136,7 @@ export function SiteFooter() {
             <Link to="/kids-program">Kids English</Link>
             <Link to="/english">Women’s Spoken</Link>
             <Link to="/teachers">Teacher Communication</Link>
+            <Link to="/children">Children Alphabet Studio</Link>
             <Link to="/journey">Learning Journey</Link>
           </div>
 
@@ -139,10 +145,8 @@ export function SiteFooter() {
             <Link to="/about">About us</Link>
             <Link to="/stories">Student voices</Link>
             <Link to="/certificates">Certificates</Link>
+            <Link to="/take-class">Take Class</Link>
             <Link to="/contact">Free Demo</Link>
-            <Link to="/analytics" data-track-name="footer_analytics_link">
-              Interest Analytics
-            </Link>
           </div>
 
           <div>

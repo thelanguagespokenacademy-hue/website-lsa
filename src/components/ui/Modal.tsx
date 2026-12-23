@@ -35,6 +35,8 @@ const DRAWER_LINKS = [
   { to: '/stories', label: 'Student voices' },
   { to: '/certificates', label: 'Certificates' },
   { to: '/teachers', label: 'Our teachers' },
+  { to: '/children', label: 'Children' },
+  { to: '/take-class', label: 'Take Class' },
   { to: '/contact', label: 'Book free trial' },
 ];
 
@@ -246,7 +248,7 @@ export function ImageDialog({ preview, onClose, onPrev, onNext }: ImageDialogPro
 
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-3 border-t border-white/10">
               <p className="text-xs text-muted-foreground">
-                1-day free trial class · Live online small batches (6–8 students)
+                1-day free trial class · Live Google Meet small batches (7–8 students)
               </p>
               <div className="flex items-center gap-2 shrink-0">
                 <button

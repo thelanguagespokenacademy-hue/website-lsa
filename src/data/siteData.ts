@@ -215,27 +215,27 @@ export const HERO_SLIDES: HeroSlide[] = [
   {
     image: ASSETS.heroMain,
     title: 'English becomes easier when you start speaking.',
-    text: 'Live online classes designed around conversation, confidence, and the courage to use your voice.',
+    text: 'Live Google Meet classes in small batches of 7–8 students — built around daily conversation, confidence, and speaking from day one.',
   },
   {
     image: ASSETS.kidsEnglish,
     title: 'Little voices. Big confidence.',
-    text: 'A friendly space for children to discover new words, share their stories and enjoy speaking English.',
+    text: 'A welcoming live Google Meet class for kids (4–14 years) to learn new words, play speaking games, and talk with confidence in batches of 7–8 students.',
   },
   {
     image: ASSETS.womenEnglish,
     title: 'Find the confidence to use your voice.',
-    text: 'Practical English for daily life, work and every conversation that matters.',
+    text: 'Basic and Advanced live Google Meet batches (7–8 students) for women — practical English for daily life, home, and work.',
   },
   {
     image: ASSETS.teachers,
     title: 'Learn with warm encouragement.',
-    text: 'Live expert guidance, patient feedback and a welcoming space to grow.',
+    text: 'Live Google Meet training for teachers with classroom communication practice, patient feedback, and small 7–8 student batches.',
   },
   {
     image: ASSETS.globalClassroom,
     title: 'One classroom. A world of possibility.',
-    text: 'Practical spoken English for kids, women, and teachers, taught online in Urdu and English.',
+    text: 'Practical spoken English for kids, women, and teachers, taught live on Google Meet Monday to Friday in Urdu and English.',
   },
 ];
 
@@ -347,7 +347,7 @@ export const CLASSWORK_PILLARS = [
   },
   {
     title: 'Live Role-Plays & Classwork',
-    text: 'Learners practice real-life situations, pair dialogues, and interactive classroom tasks in small batches of 6–8.',
+    text: 'Learners practice real-life situations, pair dialogues, and interactive classroom tasks on Google Meet in small batches of 7–8.',
   },
   {
     title: 'Daily Speaking Exercises',
@@ -463,9 +463,14 @@ export const ROUTE_META: Record<string, RouteMeta> = {
     description:
       'Meet the learning approach of our expert English trainers for kids, women and teacher communication.',
   },
-  '/analytics': {
-    title: 'Interest Analytics — Language Spoken House',
+  '/children': {
+    title: 'Children Alphabet Studio — ABC & Alif Bay Tay — Language Spoken House',
     description:
-      'View screen views, button clicks, and program interest insights for Language Spoken House.',
+      'Interactive English ABC and Urdu Alif Bay Tay children studio with notebook tracing practice, hand-fill hollow letters, character animation, and audio playback.',
+  },
+  '/take-class': {
+    title: 'Take Class — Live Classroom — Language Spoken House',
+    description:
+      'Join your live interactive online classroom directly on Language Spoken House.',
   },
 };
